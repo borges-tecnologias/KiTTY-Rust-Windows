@@ -4,24 +4,29 @@ Instruções para o Claude Code neste projeto. Leia também `ARQUITETURA.md`.
 
 ## Projeto
 
-Cliente SSH/Telnet/Raw/serial em Rust com egui. Windows é a plataforma principal; a próxima tarefa é a versão para Linux (Ubuntu 26).
+Cliente SSH/Telnet/Raw/serial em Rust com egui. Este repositório é a **versão para Windows** 10 e 11 (64 bits). As versões para Ubuntu e Android ficam em repositórios próprios (`KiTTY-Rust-Ubuntu` e `KiTTY-Rust-Android`): não implemente recursos de Linux aqui.
 
 O dono do projeto é o Israel. Responda, comente o código e escreva os textos em português do Brasil.
 
 ## Comandos
 
-```bash
-cargo check                    # verificação rápida
-cargo test                     # 16 testes
-cargo build --release          # binário em target/release/kitty
-KITTY_DATA=/tmp/teste cargo run --release   # não toca nos dados reais
+No Windows:
+
+```bat
+compilar.bat                   :: compila e copia kitty.exe para esta pasta
+cargo test                     :: 16 testes
+cargo build --release          :: binário em target\release\kitty.exe
 ```
 
-- Rust 1.95 ou mais novo. Use o rustup se o pacote do Ubuntu for mais antigo.
-- Pacotes para compilar: `build-essential pkg-config libfontconfig-dev`. Lista testada no Ubuntu 24.04; confirme no 26.
-- Para rodar: X11 ou XWayland, `libxkbcommon-x11-0` e OpenGL (`libgl1-mesa-dri`).
-- `KITTY_DATA` troca a pasta de dados. Sempre use nos testes.
-- `KITTY_PICK=/caminho` simula a escolha de arquivo fora do Windows, onde ainda não há janela de seleção.
+- Rust 1.95 ou mais novo, com as ferramentas de C++ da Microsoft.
+- `KITTY_DATA` troca a pasta de dados. Sempre use nos testes, para não tocar nos dados reais. No PowerShell: `$env:KITTY_DATA = "$env:TEMP\kitty-teste"`.
+- `KiTTY-Rust.exe` é o executável pronto, versionado no Git. O `compilar.bat` gera `kitty.exe` e não o atualiza.
+
+Em um computador com Linux, para desenvolver:
+
+- `cargo check` e `cargo test` funcionam, mas não compilam o código `cfg(windows)`. Passar neles não prova que o Windows compila.
+- Pacotes: `build-essential pkg-config libfontconfig-dev`.
+- Senhas, bandeja, transparência, som e janelas de arquivo não funcionam fora do Windows. `KITTY_PICK=/caminho` simula a escolha de arquivo.
 
 ## Regras do código
 
@@ -30,7 +35,7 @@ KITTY_DATA=/tmp/teste cargo run --release   # não toca nos dados reais
 - Reaproveite `ui/widgets.rs` (`primary`, `button`, `field`, `row`, `toggle`, `dialog`).
 - **Nunca bloqueie a linha da interface.** Rede e disco lento vão para o Tokio ou outra linha; volte por `FromConn` e `request_repaint`.
 - Segure o `Mutex` do `Emulator` pelo menor tempo possível, e nunca atravesse um `.await` com ele.
-- Código de um sistema só fica em `win.rs`, `secret.rs`, `import.rs` e `try_agent` (`conn/ssh.rs`), sempre com a versão dos outros sistemas no `cfg(not(windows))`. Não quebre o Windows ao mexer no Linux.
+- Código que só existe no Windows fica em `win.rs`, `secret.rs`, `import.rs` e `try_agent` (`conn/ssh.rs`), sempre com uma versão mínima em `cfg(not(windows))`. Ela serve só para compilar e rodar os testes em um computador com Linux.
 - Campo novo em `Session` ou `Settings` precisa de valor padrão, para abrir os arquivos já salvos.
 - Mudou algo que o usuário percebe? Atualize o `CHANGELOG.md`.
 
@@ -51,25 +56,9 @@ KITTY_DATA=/tmp/teste cargo run --release   # não toca nos dados reais
 - Não ligue algoritmos antigos por padrão.
 - Mantenha `safe_name`, `encode_paste` e a restrição a `http`/`https` nos links.
 
-## Tarefa: versão para Linux
-
-O programa já compilou e rodou em Linux (Ubuntu 24.04, X11): SSH, Telnet, serial simulada, SFTP, túneis, proxy e ssh-agent funcionaram. O que falta, em ordem de importância:
-
-1. **Compilar e abrir** no Ubuntu 26, sem mudar nada. Se faltar pacote, corrija a lista no `README.md`.
-2. **Guardar senhas** (`secret.rs`). Hoje `AVAILABLE` é `false` e o favorito é salvo sem senha. Use o Secret Service (GNOME Keyring, KWallet), por exemplo com o crate `keyring`. `seal` e `open` trabalham com texto: guarde a senha no cofre e devolva um identificador para o JSON. Troque a constante `AVAILABLE` por uma verificação real, porque o cofre pode não existir ou estar trancado, e apague a entrada do cofre quando a sessão for excluída ou a senha removida.
-3. **Janelas de arquivo** (`pick_file`, `pick_files`, `pick_folder` e `save_file` em `win.rs`). O crate `rfd` já é usado no Windows; no Linux ele funciona pelo portal do sistema. As opções padrão exigiram `libwayland-dev` para compilar.
-4. **Instalação:** arquivo `.desktop`, ícone PNG a partir de `assets/kitty.ico` e, se fizer sentido, um pacote `.deb`. Não instale com o nome `kitty`: já existe um terminal famoso com esse comando. Use `kitty-rust`. O identificador da janela já é `kitty-rust` (`StartupWMClass`).
-5. **Fontes do terminal:** `terminal_fonts` em `theme.rs` só procura na pasta do Windows. No Linux aparece apenas a JetBrains Mono embutida.
-6. **Bandeja, transparência e som** (`win.rs`). Hoje a bandeja mostra um aviso de indisponível, e a transparência não faz nada. Implemente ou esconda essas opções no Linux.
-7. **Wayland nativo:** hoje roda pelo XWayland. Ligar a opção `wayland` do `eframe` exige testar arrastar, redimensionar, sempre visível e área de transferência.
-
-Alguns textos falam em Windows ou Pageant, como em `ui/editor.rs`. Ajuste-os por sistema quando o recurso existir no Linux.
-
-Porta serial no Linux: o usuário precisa estar no grupo `dialout`.
-
 ## Como testar
 
-Rode `cargo test` e depois teste de verdade, com um servidor SSH local em porta alta e `KITTY_DATA` temporário. Para mudanças visuais, tire capturas da tela; sem monitor, use `xvfb-run` com um gerenciador de janelas simples (openbox) e `xdotool`.
+Rode `cargo test` e depois teste de verdade no Windows, com um servidor SSH de teste e `KITTY_DATA` temporário. Para mudanças visuais, tire capturas da tela nos dois temas.
 
 Roteiro mínimo antes de entregar:
 
@@ -80,5 +69,6 @@ Roteiro mínimo antes de entregar:
 - derrubar o servidor e ver a reconexão
 - enviar e baixar um arquivo com acento no nome
 - trocar idioma e tema
+- enviar para a bandeja e voltar
 
-Ainda sem teste em nenhum sistema: porta serial física, proxy com usuário e senha corretos, Pageant e `compilar.bat`.
+Ainda sem teste: porta serial física, proxy com usuário e senha corretos, Pageant e `compilar.bat`.

@@ -1,9 +1,12 @@
-# KiTTY em Rust
+# KiTTY em Rust para Windows
 
 Cliente SSH, Telnet, TCP puro (Raw) e serial, em português do Brasil e inglês, com temas escuro e claro. Reescrita independente inspirada no KiTTY 0.76, de Cyril Dupont, que nasceu do PuTTY, de Simon Tatham. Não é uma versão oficial de nenhum dos dois.
 
-- **Windows 10 e 11 (64 bits):** plataforma principal. Abra `kitty.exe`; não precisa instalar.
-- **Linux:** compila e conecta, mas ainda faltam alguns recursos. Veja [Linux](#linux).
+Funciona no **Windows 10 e 11 (64 bits)**. Baixe o `KiTTY-Rust.exe` em [Releases](https://github.com/borges-tecnologias/KiTTY-Rust-Windows/releases/latest) e abra; não precisa instalar.
+
+O executável não tem assinatura digital, por isso o Windows pode mostrar um aviso do SmartScreen na primeira vez.
+
+Outros sistemas têm repositório próprio: [Ubuntu](https://github.com/borges-tecnologias/KiTTY-Rust-Ubuntu) e [Android](https://github.com/borges-tecnologias/KiTTY-Rust-Android).
 
 ## O que ele faz
 
@@ -32,13 +35,12 @@ Cliente SSH, Telnet, TCP puro (Raw) e serial, em português do Brasil e inglês,
 
 | Situação | Pasta |
 |---|---|
-| Windows | `%APPDATA%\KiTTY-Rust` |
-| Linux | `~/.config/KiTTY-Rust` |
+| Normal | `%APPDATA%\KiTTY-Rust` |
 | Portátil | pasta `dados` ao lado do executável, se ela existir |
 
 Arquivos: `configuracoes.json`, `sessoes.json` e `servidores-conhecidos.json`.
 
-No Windows, as senhas são cifradas pelo próprio sistema (DPAPI) e só abrem na mesma conta, no mesmo computador. Uma cópia de `sessoes.json` levada para outra máquina mantém as sessões, mas pede as senhas de novo. Atenção: respostas do **roteiro de login** ficam sem cifra.
+As senhas são cifradas pelo próprio Windows (DPAPI) e só abrem na mesma conta, no mesmo computador. Uma cópia de `sessoes.json` levada para outra máquina mantém as sessões, mas pede as senhas de novo. Atenção: respostas do **roteiro de login** ficam sem cifra.
 
 ## Atalhos
 
@@ -67,6 +69,8 @@ No Windows, as senhas são cifradas pelo próprio sistema (DPAPI) e só abrem na
 
 ## Linha de comando
 
+Os exemplos usam `kitty.exe`, o nome gerado por `compilar.bat`. Com o executável pronto, troque por `KiTTY-Rust.exe`.
+
     kitty.exe -load "Nome da sessão"
     kitty.exe usuario@servidor -P 2222 -i C:\chaves\id_ed25519
     kitty.exe -telnet 192.168.0.2
@@ -85,22 +89,7 @@ No Windows, as senhas são cifradas pelo próprio sistema (DPAPI) e só abrem na
 
 Precisa do Rust 1.95 ou mais novo: https://rustup.rs
 
-**Windows:** dois cliques em `compilar.bat`.
-
-### Linux
-
-    sudo apt install build-essential pkg-config libfontconfig-dev
-    cargo build --release
-    ./target/release/kitty
-
-O que ainda não funciona no Linux:
-
-- guardar senhas (o favorito é salvo sem a senha)
-- janelas de escolher e salvar arquivo; por isso também não funcionam os botões **Enviar** e **Procurar**, o roteiro local, o registro pelo menu e salvar a chave gerada
-- bandeja, transparência da janela e som da campainha
-- importar do registro do Windows; a importação da pasta portátil depende da janela de escolher pasta
-
-Em Wayland, o programa roda pelo XWayland. Já existe um terminal famoso chamado `kitty` no Linux: ao instalar, use outro nome, como `kitty-rust`.
+Dê dois cliques em `compilar.bat`. Ele compila e deixa o `kitty.exe` na pasta do projeto. O instalador do Rust também oferece as ferramentas de C++ da Microsoft: aceite, porque a compilação precisa delas.
 
 ## O que não foi trazido do KiTTY original
 
@@ -115,4 +104,3 @@ SSH-1, Rlogin, SUPDUP, ZModem, encaminhamento X11, GSSAPI/Kerberos, impressão, 
 ## Licença
 
 MIT, em `LICENSE`. As licenças das fontes e dos ícones estão em `assets/fonts`.
-# KiTTY-Rust-Windows

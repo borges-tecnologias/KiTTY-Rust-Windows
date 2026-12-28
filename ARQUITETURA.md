@@ -2,7 +2,7 @@
 
 ## Visão geral
 
-O programa é um único executável. A interface roda na linha principal; cada aba tem uma tarefa de rede própria no Tokio.
+O programa é um único executável para Windows. A interface roda na linha principal; cada aba tem uma tarefa de rede própria no Tokio.
 
 ```
  Interface (egui, linha principal)              Rede (Tokio, 3 linhas)
@@ -43,11 +43,11 @@ O programa é um único executável. A interface roda na linha principal; cada a
 | `tab.rs` | Uma aba: sessão, emulador, estado da conexão, reconexão, arquivos |
 | `term.rs` | Emulador (`alacritty_terminal`), codificações, registro, roteiro de login |
 | `config.rs` | Estruturas salvas e leitura/gravação dos JSON |
-| `secret.rs` | Cifrar e abrir senhas (DPAPI no Windows) |
+| `secret.rs` | Cifrar e abrir senhas com a DPAPI do Windows |
 | `import.rs` | Sessões do KiTTY e do PuTTY |
 | `i18n.rs` | Idioma |
 | `theme.rs` | Cores, fontes, estilo, paletas do terminal |
-| `win.rs` | Recursos do sistema: bandeja, transparência, som, janelas de arquivo |
+| `win.rs` | Recursos do Windows: bandeja, transparência, som, janelas de arquivo |
 | `logo.rs`, `icons.rs` | Marca e ícones Phosphor |
 | `conn/mod.rs` | Mensagens, `Link`, automação, textos de erro |
 | `conn/ssh.rs` | SSH: chave do servidor, autenticação, túneis |
@@ -82,7 +82,7 @@ O programa é um único executável. A interface roda na linha principal; cada a
 
 - Identidade do servidor: gravada na primeira conexão. Se mudar, o diálogo avisa, e aceitar aparece em vermelho, sem botão em destaque.
 - Algoritmos fracos (SHA-1, CBC, 3DES, `ssh-rsa`) ficam desligados e só entram com `legacy_algorithms`, por sessão.
-- Senhas só vão para o disco cifradas. Sem cofre disponível, `secret::seal` devolve vazio e nada é gravado.
+- Senhas só vão para o disco cifradas pela DPAPI. Se ela falhar, `secret::seal` devolve vazio e nada é gravado.
 - O servidor pode escrever na área de transferência (OSC 52), com aviso, mas nunca ler.
 - Nome de arquivo vindo do servidor passa por `sftp::safe_name` antes de ir para o disco.
 - Texto colado perde os caracteres de controle, para não escapar do modo de colagem protegida.

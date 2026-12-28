@@ -4,8 +4,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
-### Planejado
-- Versão para Linux completa: guardar senhas, janelas de arquivo e bandeja. Detalhes em `CLAUDE.md`.
+### Adicionado
+- Executável da versão 1.0.0 publicado em Releases
+
+### Alterado
+- Documentação só para Windows. As versões para Ubuntu e Android têm repositório próprio
+- `LICENSE` no formato padrão da licença MIT, com o autor deste programa e o crédito ao KiTTY
 
 ## [1.0.0] - 2026-12-23
 
