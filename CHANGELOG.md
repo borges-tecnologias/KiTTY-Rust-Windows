@@ -4,8 +4,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-12-29
+
 ### Adicionado
-- Executável da versão 1.0.0 publicado em Releases
+- Atualização pelo próprio programa: **Atualizar** baixa o `KiTTY-Rust.exe` da última Release, confere o SHA-256 informado pelo GitHub, troca o programa e o reabre. Com conexões abertas, ele não reabre sozinho: mostra **Reabrir agora**
+- Página Atualização em Configurações, com **Verificar atualizações**, que mostra a versão instalada e a do GitHub
+- Verificação ao abrir, com uma faixa na página inicial quando há versão nova, ou um aviso rápido se o programa abrir direto em uma sessão
+- Executável publicado em Releases
 
 ### Alterado
 - Documentação só para Windows. As versões para Ubuntu e Android têm repositório próprio

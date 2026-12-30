@@ -14,7 +14,7 @@ No Windows:
 
 ```bat
 compilar.bat                   :: compila e copia kitty.exe para esta pasta
-cargo test                     :: 16 testes
+cargo test                     :: 19 testes
 cargo build --release          :: binário em target\release\kitty.exe
 ```
 
@@ -26,6 +26,8 @@ Em um computador com Linux, para desenvolver:
 
 - `cargo check` e `cargo test` funcionam, mas não compilam o código `cfg(windows)`. Passar neles não prova que o Windows compila.
 - Pacotes: `build-essential pkg-config libfontconfig-dev`.
+- Para compilar o `.exe`: `rustup target add x86_64-pc-windows-gnu`, pacote `mingw-w64` e `cargo build --release --target x86_64-pc-windows-gnu`. O arquivo sai em `target/x86_64-pc-windows-gnu/release/kitty.exe`. Para publicar, use também `RUSTFLAGS="--remap-path-prefix=$HOME=/build"`; sem isso, o `.exe` leva os caminhos da sua pasta pessoal.
+- O programa abre no Wine. Para testar a atualização, ponha um `curl.exe` falso no `system32` do Wine, que devolva um JSON de Release e copie um `.exe`.
 - Senhas, bandeja, transparência, som e janelas de arquivo não funcionam fora do Windows. `KITTY_PICK=/caminho` simula a escolha de arquivo.
 
 ## Regras do código
@@ -35,7 +37,7 @@ Em um computador com Linux, para desenvolver:
 - Reaproveite `ui/widgets.rs` (`primary`, `button`, `field`, `row`, `toggle`, `dialog`).
 - **Nunca bloqueie a linha da interface.** Rede e disco lento vão para o Tokio ou outra linha; volte por `FromConn` e `request_repaint`.
 - Segure o `Mutex` do `Emulator` pelo menor tempo possível, e nunca atravesse um `.await` com ele.
-- Código que só existe no Windows fica em `win.rs`, `secret.rs`, `import.rs` e `try_agent` (`conn/ssh.rs`), sempre com uma versão mínima em `cfg(not(windows))`. Ela serve só para compilar e rodar os testes em um computador com Linux.
+- Código que só existe no Windows fica em `win.rs`, `secret.rs`, `import.rs`, `update.rs` e `try_agent` (`conn/ssh.rs`), sempre com uma versão mínima em `cfg(not(windows))`. Ela serve só para compilar e rodar os testes em um computador com Linux.
 - Campo novo em `Session` ou `Settings` precisa de valor padrão, para abrir os arquivos já salvos.
 - Mudou algo que o usuário percebe? Atualize o `CHANGELOG.md`.
 
@@ -54,7 +56,16 @@ Em um computador com Linux, para desenvolver:
 - Não escreva senhas em registros, mensagens ou testes.
 - Não aceite automaticamente a identidade do servidor, principalmente quando ela mudou.
 - Não ligue algoritmos antigos por padrão.
+- Não troque o programa sem conferir o SHA-256 do arquivo baixado.
 - Mantenha `safe_name`, `encode_paste` e a restrição a `http`/`https` nos links.
+
+## Como lançar uma versão
+
+1. Suba `version` em `Cargo.toml` e `Cargo.lock` e feche a seção no `CHANGELOG.md`.
+2. Rode os testes, compile e copie o resultado para `KiTTY-Rust.exe`.
+3. Envie o commit e publique uma Release com a tag `vX.Y.Z` e o `KiTTY-Rust.exe`, sem mudar o nome. O GitHub junta o código-fonte sozinho.
+
+Sem a Release, ninguém é avisado. Rascunho e pré-lançamento não contam.
 
 ## Como testar
 

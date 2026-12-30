@@ -49,6 +49,7 @@ O programa é um único executável para Windows. A interface roda na linha prin
 | `theme.rs` | Cores, fontes, estilo, paletas do terminal |
 | `win.rs` | Recursos do Windows: bandeja, transparência, som, janelas de arquivo |
 | `logo.rs`, `icons.rs` | Marca e ícones Phosphor |
+| `update.rs` | Atualização pela última Release do GitHub |
 | `conn/mod.rs` | Mensagens, `Link`, automação, textos de erro |
 | `conn/ssh.rs` | SSH: chave do servidor, autenticação, túneis |
 | `conn/plain.rs` | Telnet (negociação) e Raw |
@@ -83,6 +84,7 @@ O programa é um único executável para Windows. A interface roda na linha prin
 - Identidade do servidor: gravada na primeira conexão. Se mudar, o diálogo avisa, e aceitar aparece em vermelho, sem botão em destaque.
 - Algoritmos fracos (SHA-1, CBC, 3DES, `ssh-rsa`) ficam desligados e só entram com `legacy_algorithms`, por sessão.
 - Senhas só vão para o disco cifradas pela DPAPI. Se ela falhar, `secret::seal` devolve vazio e nada é gravado.
+- Atualização (`update.rs`): consulta e download só por HTTPS, com o `curl` da pasta do Windows, chamado pelo caminho completo. O executável precisa se chamar `KiTTY-Rust.exe`, vir das Releases deste repositório e ter `digest` SHA-256. Ele é baixado como `.novo`, conferido e só então trocado; o anterior vira `.antigo` e é apagado na próxima verificação. O SHA-256 vem do mesmo GitHub: protege contra arquivo corrompido ou trocado no caminho, não contra a conta invadida.
 - O servidor pode escrever na área de transferência (OSC 52), com aviso, mas nunca ler.
 - Nome de arquivo vindo do servidor passa por `sftp::safe_name` antes de ir para o disco.
 - Texto colado perde os caracteres de controle, para não escapar do modo de colagem protegida.

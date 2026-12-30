@@ -16,6 +16,7 @@ Outros sistemas têm repositório próprio: [Ubuntu](https://github.com/borges-t
 - Conferência da identidade do servidor, com aviso quando ela muda
 - Painel de arquivos (SFTP) para enviar e baixar
 - Túneis locais, remotos e dinâmicos (SOCKS5); conexão por proxy SOCKS5 ou HTTP
+- Atualização pelo próprio programa, em Configurações › Atualização
 - Comandos ao conectar, roteiro de login, comandos rápidos, anti-ociosidade
 - Reconexão automática quando a conexão cai
 - Registro da sessão em arquivo, codificações UTF-8, Windows-1252 e CP850
@@ -30,6 +31,12 @@ Outros sistemas têm repositório próprio: [Ubuntu](https://github.com/borges-t
 **Idioma e tema:** engrenagem no alto, à direita > **Aparência e idioma**.
 
 **MikroTik ou switch antigo que recusa a conexão:** edite a sessão e ligue **Aceitar algoritmos antigos** em **Autenticação**.
+
+## Atualizar
+
+Da versão 1.1.0 em diante, o KiTTY consulta o GitHub ao abrir e avisa na página inicial quando há versão nova. **Atualizar** baixa, confere e troca o programa, que reabre sozinho. Com conexões abertas, ele espera você clicar em **Reabrir agora**.
+
+O programa precisa poder gravar na própria pasta: em `Arquivos de Programas`, por exemplo, a atualização avisa que não consegue. Quem tem a 1.0.0 precisa baixar a versão nova à mão uma vez, em [Releases](https://github.com/borges-tecnologias/KiTTY-Rust-Windows/releases/latest).
 
 ## Onde ficam os dados
 
