@@ -75,6 +75,8 @@ O programa é um único executável para Windows. A interface roda na linha prin
 
 **Janela sem moldura do sistema.** As abas ficam na barra de título. Arrastar e redimensionar são pedidos ao sistema por `ViewportCommand`.
 
+**Vídeo.** O programa abre com OpenGL. Se faltar a versão 2, `main.rs` tenta de novo com DirectX 12 (`wgpu`), que o Windows executa por software quando não há placa. O OpenGL vem primeiro porque é o caminho mais testado.
+
 **Bandeja própria.** Usa `Shell_NotifyIconW` diretamente. A biblioteca `tray-icon` descartava cliques quando o sistema não informava a posição do ícone, e a janela podia não voltar.
 
 **Reconexão.** Só acontece se a sessão chegou a conectar e terminou com erro (`Fail.error`). `exit`, cancelar a senha e recusar a identidade não reconectam.

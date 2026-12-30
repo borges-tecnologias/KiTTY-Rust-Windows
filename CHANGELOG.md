@@ -4,6 +4,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [1.1.1] - 2026-12-29
+
+### Corrigido
+- O programa não abria, sem avisar, onde não há OpenGL 2, como em máquinas virtuais e na Área de Trabalho Remota. Agora ele usa o DirectX 12 nesses casos
+- Se a janela não puder ser aberta, uma mensagem mostra o motivo
+
 ## [1.1.0] - 2026-12-29
 
 ### Adicionado

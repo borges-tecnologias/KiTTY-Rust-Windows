@@ -48,6 +48,7 @@ Em um computador com Linux, para desenvolver:
 - `consume_shortcut` aceita Shift a mais: Ctrl+Shift+F3 contaria como Ctrl+F3. Use a função `hit` de `shortcuts()`, que exige a combinação exata.
 - Em um campo de texto, leia `lost_focus()` antes de chamar `request_focus()`; na ordem inversa, o Enter para de funcionar.
 - Os teclados brasileiros usam AltGr para `/`, `?` e outros. `encode_text` só trata Alt como Meta em letras, números, `.` e `_`.
+- Máquina virtual sem aceleração e Área de Trabalho Remota só têm OpenGL 1.1. No Wine, `MESA_GL_VERSION_OVERRIDE=1.1` simula isso, mas o DirectX 12 do Wine também falha: confirme a troca em um Windows de verdade.
 - Se a conexão cair dentro do htop ou do vim, `Emulator::notice` restaura a tela normal.
 
 ## Segurança: não afrouxe

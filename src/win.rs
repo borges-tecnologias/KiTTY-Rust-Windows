@@ -150,6 +150,10 @@ mod imp {
         }
     }
 
+    pub fn error(text: &str) {
+        rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("KiTTY").set_description(text).show();
+    }
+
     pub fn pick_file(title: &str) -> Option<std::path::PathBuf> {
         rfd::FileDialog::new().set_title(title).pick_file()
     }
@@ -174,6 +178,9 @@ mod imp {
         false
     }
     pub fn cleanup() {}
+    pub fn error(text: &str) {
+        eprintln!("{text}");
+    }
     pub fn pick_file(_: &str) -> Option<PathBuf> {
         std::env::var_os("KITTY_PICK").map(|p| p.into())
     }
